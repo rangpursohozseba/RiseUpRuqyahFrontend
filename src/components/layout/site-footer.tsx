@@ -12,7 +12,7 @@ import Image from "next/image";
 
 const quickLinks = [
     {label: "Home", href: "/"},
-    {label: "Blog", href: "/blog"},
+    {label: "Blog", href: "/blogs"},
     {label: "About Us", href: "/about"},
     {label: "Contact", href: "/contact"},
 ];

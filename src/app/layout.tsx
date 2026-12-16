@@ -1,53 +1,49 @@
 import type { Metadata } from "next";
 import { Amiri, Inter, Playfair_Display } from "next/font/google";
-import SiteHeader from "@/components/layout/site-header";
-import SiteFooter from "@/components/layout/site-footer";
 import "./globals.css";
+import { CacheProvider } from "@/lib/cache/CacheContext";
 
 const inter = Inter({
-    subsets: ["latin"],
-    variable: "--font-sans",
-    display: "swap",
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
 const playfairDisplay = Playfair_Display({
-    subsets: ["latin"],
-    variable: "--font-serif",
-    display: "swap",
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
 });
 
 const amiri = Amiri({
-    subsets: ["arabic", "latin"],
-    weight: ["400", "700"],
-    variable: "--font-arabic",
-    display: "swap",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-arabic",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-    title: {
-        default: "Rise Up Ruqyah | Know · Heal · Live Better",
-        template: "%s | Rise Up Ruqyah",
-    },
-    description:
-        "Discover authentic Islamic knowledge, Ruqyah guidance and spiritual wellness through the Quran and Sunnah.",
-    icons: "/Rise.ico",
+  title: {
+    default: "Rise Up Ruqyah | Know · Heal · Live Better",
+    template: "%s | Rise Up Ruqyah",
+  },
+  description:
+    "Discover authentic Islamic knowledge, Ruqyah guidance and spiritual wellness through the Quran and Sunnah.",
+  icons: "/Rise.ico",
 };
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
-    children: React.ReactNode;
+  children,
+}: Readonly<{
+  children: React.ReactNode;
 }>) {
-    return (
-        <html
-            lang="en"
-            className={`${inter.variable} ${playfairDisplay.variable} ${amiri.variable}`}
-        >
-        <body className="min-h-screen flex flex-col bg-background text-foreground font-serif antialiased">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        </body>
-        </html>
-    );
+  return (
+    <html lang="en" className={`${inter.variable} ${playfairDisplay.variable} ${amiri.variable}`}>
+      <body className="bg-background text-foreground flex min-h-screen flex-col font-serif antialiased">
+        <main className="flex-1">
+          <CacheProvider>{children}</CacheProvider>
+        </main>
+      </body>
+    </html>
+  );
 }
