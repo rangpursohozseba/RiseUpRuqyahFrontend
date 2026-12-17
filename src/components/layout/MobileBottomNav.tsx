@@ -33,7 +33,7 @@ function BottomNavContent() {
   const pathname = usePathname();
 
   return (
-    <div className="mx-auto grid h-16 max-w-md grid-cols-3">
+    <div className="mx-auto grid h-16 max-w-md grid-cols-4">
       {BOTTOM_NAV_ITEMS.map((item) => {
         const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
