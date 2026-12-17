@@ -203,14 +203,14 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               </span>
             </div>
           </Link>
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(false)}
-            className="text-muted-foreground hover:bg-muted rounded-md p-1.5 lg:hidden"
-            aria-label="Close sidebar"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          {/*<button*/}
+          {/*  type="button"*/}
+          {/*  onClick={() => setSidebarOpen(false)}*/}
+          {/*  className="text-muted-foreground hover:bg-muted rounded-md p-1.5 lg:hidden"*/}
+          {/*  aria-label="Close sidebar"*/}
+          {/*>*/}
+          {/*  <X className="h-5 w-5" />*/}
+          {/*</button>*/}
         </div>
 
         <Suspense fallback={<SidebarNavFallback />}>
@@ -239,7 +239,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             {/*>*/}
             {/*  <Menu className="h-5 w-5" />*/}
             {/*</button>*/}
-            <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <Link href="/" className="md:hidden flex shrink-0 items-center gap-2.5">
               <Image
                 src="/Rise.png"
                 width={50}
