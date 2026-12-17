@@ -186,8 +186,22 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         }`}
       >
         <div className="border-border flex h-16 shrink-0 items-center justify-between border-b px-6">
-          <Link href="/" className="text-primary font-serif text-lg font-bold tracking-tight">
-            Rise Up Ruqyah
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <Image
+              src="/Rise.png"
+              width={50}
+              height={50}
+              alt="Rise Up Ruqyah"
+              className="h-10 w-10 object-contain sm:h-12 sm:w-12"
+            />
+            <div className="flex flex-col items-start justify-center">
+              <span className="text-primary text-lg leading-tight font-bold sm:text-xl">
+                Rise Up Ruqyah
+              </span>
+              <span className="text-secondary text-[11px] font-semibold sm:text-xs">
+                Know · Heal · Live Better
+              </span>
+            </div>
           </Link>
           <button
             type="button"
