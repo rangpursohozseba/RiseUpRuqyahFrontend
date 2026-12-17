@@ -3,12 +3,13 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Mail } from "lucide-react";
+import { Home, BookOpen, Mail, LayoutDashboard } from "lucide-react";
 
 const BOTTOM_NAV_ITEMS = [
   { label: "Home", href: "/", icon: Home },
   { label: "Blog", href: "/blogs", icon: BookOpen },
   { label: "Contact", href: "/contact", icon: Mail },
+  { label: "Admin", href: "/dashboard", icon: LayoutDashboard },
 ];
 
 function NavIcon({
