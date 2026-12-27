@@ -5,10 +5,14 @@ import { Suspense, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarCheck, LayoutDashboard, Menu, X } from "lucide-react";
 import Image from "next/image";
+import AccountAvatar from "@/components/account/AccountAvatar";
+import useAccount from "@/features/account/hook";
 
 const navigation = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blogs" },
+  { label: "Ruqyah", href: "/ruqyah" },
+  { label: "Hijama", href: "/hijama" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -55,7 +59,7 @@ function DesktopNavFallback() {
 
 export default function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+  const { currentAccount } = useAccount();
   return (
     <header className="bg-background/95 border-border sticky top-0 z-50 w-full border-b backdrop-blur-sm">
       <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
@@ -85,13 +89,15 @@ export default function SiteHeader() {
 
         {/* Header CTAs */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/dashboard"
-            className="border-border bg-card hover:bg-muted text-primary hidden items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors lg:inline-flex"
-          >
-            <LayoutDashboard className="text-secondary h-4 w-4" />
-            <span>Dashboard</span>
-          </Link>
+          {currentAccount && (currentAccount.role === "ADMIN" && currentAccount.role === "AUTHOR") && (
+            <Link
+              href="/dashboard"
+              className="border-border bg-card hover:bg-muted text-primary hidden items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors lg:inline-flex"
+            >
+              <LayoutDashboard className="text-secondary h-4 w-4" />
+              <span>Dashboard</span>
+            </Link>
+          )}
 
           {/* Attractive Appointment CTA */}
           <Link
@@ -115,6 +121,7 @@ export default function SiteHeader() {
 
             <ArrowRight className="hidden h-4 w-4 text-white/90 transition-transform duration-200 group-hover:translate-x-0.5 sm:inline" />
           </Link>
+          <AccountAvatar />
 
           {/* Mobile Menu Toggle Button */}
           {/*<button*/}
