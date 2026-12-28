@@ -3,11 +3,13 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Mail, LayoutDashboard } from "lucide-react";
+import { Home, BookOpen, Mail, LayoutDashboard, Sparkles, Droplets } from "lucide-react";
 
 const BOTTOM_NAV_ITEMS = [
   { label: "Home", href: "/", icon: Home },
   { label: "Blog", href: "/blogs", icon: BookOpen },
+  { label: "Ruqyah", href: "/ruqyah", icon: Sparkles },
+  { label: "Hijama", href: "/hijama", icon: Droplets },
   { label: "Contact", href: "/contact", icon: Mail },
   { label: "Admin", href: "/dashboard", icon: LayoutDashboard },
 ];
@@ -33,7 +35,7 @@ function BottomNavContent() {
   const pathname = usePathname();
 
   return (
-    <div className="mx-auto grid h-16 max-w-md grid-cols-4">
+    <div className="mx-auto grid h-16 max-w-md grid-cols-6">
       {BOTTOM_NAV_ITEMS.map((item) => {
         const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
